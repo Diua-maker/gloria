@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>GloryFragrance - Beleza e Fragrância INUKA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Cores Principais */
+        :root {
+            --primary: #ff6b9a;
+            --secondary: #ffb6c1;
+            --accent: #ff4081;
+            --light: #fff8fa;
+            --dark: #333333;
+            --success: #7ed321;
+            --navbar-height: 60px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+            width: 100%;
+            min-height: 100vh;
+        }
+
+        /* Barra de navegação - removido max-width fixo */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 0.9375rem 1.25rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: var(--navbar-height);
+        }
+
+        .logo {
+            font-size: clamp(1.125rem, 4vw, 1.5rem);
+            font-weight: bold;
+            color: white;
+            text-shadow: 0.0625rem 0.0625rem 0.125rem rgba(0, 0, 0, 0.2);
+        }
+
+        .logo span {
+            color: var(--light);
+            font-style: italic;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: clamp(0.75rem, 3vw, 1.25rem);
+            align-items: center;
+        }
+
+        .nav-icon {
+            color: white;
+            font-size: clamp(1.125rem, 4vw, 1.25rem);
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.3s;
+            padding: 0.3125rem;
+        }
+
+        .nav-icon:active {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -0.375rem;
+            right: -0.375rem;
+            background-color: var(--success);
+            color: white;
+            border-radius: 50%;
+            min-width: 1.125rem;
+            height: 1.125rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6875rem;
+            font-weight: bold;
+            padding: 0.125rem;
+        }
+
+        /* Barra de pesquisa - ajustado para mobile */
+        .search-container {
+            margin-top: var(--navbar-height);
+            padding: 0.9375rem 1.25rem;
+            background-color: white;
+            box-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: var(--navbar-height);
+            z-index: 99;
+            width: 100%;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 2.8125rem 0.75rem 0.9375rem;
+            border: 0.125rem solid var(--secondary);
+            border-radius: 1.5625rem;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.1875rem rgba(255, 107, 154, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 0.9375rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1.125rem;
+            pointer-events: none;
+        }
+
+        /* Menu de categorias - scroll horizontal otimizado */
+        .category-menu {
+            display: flex;
+            justify-content: flex-start;
+            padding: 0.9375rem 0.625rem;
+            background-color: white;
+            box-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            width: 100%;
+        }
+
+        .category-menu::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-item {
+            padding: 0.5rem 0.9375rem;
+            margin: 0 0.3125rem;
+            cursor: pointer;
+            border-radius: 1.25rem;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .category-item:active,
+        .category-item.active {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        /* Páginas - ajustado padding */
+        .page {
+            display: none;
+            padding: 1.25rem;
+            min-height: calc(100vh - 9.375rem);
+            width: 100%;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* Banner - altura responsiva */
+        .banner {
+            height: clamp(10rem, 30vw, 11.25rem);
+            margin: 0.625rem 0 1.875rem;
+            border-radius: 0.9375rem;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('1764861526548.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 1.25rem;
+            box-shadow: 0 0.3125rem 0.9375rem rgba(0, 0, 0, 0.1);
+            width: 100%;
+        }
+
+        .banner h2 {
+            font-size: clamp(1rem, 4.5vw, 1.25rem);
+            margin-bottom: 0.625rem;
+            text-shadow: 0.125rem 0.125rem 0.25rem rgba(0, 0, 0, 0.5);
+        }
+
+        .banner p {
+            font-size: clamp(0.8125rem, 3.5vw, 0.875rem);
+            text-shadow: 0.0625rem 0.0625rem 0.125rem rgba(0, 0, 0, 0.5);
+        }
+
+        /* Citação */
+        .quote-container {
+            background-color: white;
+            border-radius: 0.625rem;
+            padding: 1.25rem;
+            margin: 1.25rem 0;
+            box-shadow: 0 0.3125rem 0.9375rem rgba(0, 0, 0, 0.05);
+            text-align: center;
+            position: relative;
+            width: 100%;
+        }
+
+        .quote-icon {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            opacity: 0.5;
+            margin-bottom: 0.625rem;
+        }
+
+        .quote-text {
+            font-style: italic;
+            color: var(--dark);
+            margin-bottom: 0.9375rem;
+            font-size: clamp(0.875rem, 3.5vw, 1rem);
+            line-height: 1.6;
+        }
+
+        .quote-author {
+            font-weight: bold;
+            color: var(--accent);
+            font-size: clamp(0.8125rem, 3vw, 0.875rem);
+        }
+
+        /* Grade de produtos - grid responsivo melhorado */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(9.375rem, 100%), 1fr));
+            gap: 0.9375rem;
+            margin-top: 1.25rem;
+            width: 100%;
+        }
+
+        @media (min-width: 25rem) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 0.9375rem;
+            overflow: hidden;
+            box-shadow: 0 0.3125rem 0.9375rem rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .product-card:active {
+            transform: translateY(-0.3125rem);
+            box-shadow: 0 0.625rem 1.5625rem rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: clamp(8.75rem, 35vw, 9.375rem);
+            width: 100%;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 0.625rem;
+            right: 0.625rem;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.3125rem 0.625rem;
+            border-radius: 1.25rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 0.9375rem;
+        }
+
+        .product-name {
+            font-size: clamp(0.875rem, 3.5vw, 1rem);
+            margin-bottom: 0.625rem;
+            font-weight: 600;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+
+        .product-description {
+            color: #777;
+            font-size: clamp(0.75rem, 3vw, 0.8125rem);
+            margin-bottom: 0.9375rem;
+            line-height: 1.5;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: var(--accent);
+            font-size: clamp(1rem, 4vw, 1.125rem);
+            margin-bottom: 0.9375rem;
+        }
+
+        .add-to-cart {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 1.5625rem;
+            padding: 0.625rem 1.25rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:active {
+            background-color: var(--accent);
+        }
+
+        .add-to-cart i {
+            margin-right: 0.5rem;
+        }
+
+        /* Página de detalhes do produto */
+        .product-detail-container {
+            background-color: white;
+            border-radius: 0.9375rem;
+            overflow: hidden;
+            box-shadow: 0 0.3125rem 0.9375rem rgba(0, 0, 0, 0.05);
+            margin-top: 1.25rem;
+            width: 100%;
+        }
+
+        .product-detail-image {
+            width: 100%;
+            height: clamp(15.625rem, 50vw, 21.875rem);
+            background-position: center;
+            background-size: cover;
+            position: relative;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 1.25rem;
+            left: 1.25rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--primary);
+            border: none;
+            border-radius: 50%;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.25rem;
+            box-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .back-button:active {
+            background-color: white;
+            transform: scale(1.05);
+        }
+
+        .product-detail-content {
+            padding: 1.5625rem;
+        }
+
+        .product-detail-tag {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.3125rem 0.9375rem;
+            border-radius: 1.25rem;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-bottom: 0.9375rem;
+        }
+
+        .product-detail-name {
+            font-size: clamp(1.375rem, 5vw, 1.625rem);
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 0.9375rem;
+            line-height: 1.3;
+        }
+
+        .product-detail-description {
+            color: #666;
+            font-size: clamp(0.875rem, 3.5vw, 1rem);
+            line-height: 1.8;
+            margin-bottom: 1.25rem;
+        }
+
+        .product-detail-category {
+            display: inline-block;
+            background-color: var(--light);
+            color: var(--primary);
+            padding: 0.5rem 0.9375rem;
+            border-radius: 1.25rem;
+            font-size: 0.875rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .product-detail-price {
+            font-size: clamp(1.75rem, 6vw, 2rem);
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 1.5625rem;
+        }
+
+        .product-detail-actions {
+            display: flex;
+            gap: 0.625rem;
+            margin-top: 1.25rem;
+            width: 100%;
+        }
+
+        .add-to-cart-detail {
+            flex: 1;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 1.5625rem;
+            padding: 0.9375rem 1.5625rem;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+            font-weight: 600;
+        }
+
+        .add-to-cart-detail:active {
+            background-color: var(--accent);
+        }
+
+        .add-to-cart-detail i {
+            margin-right: 0.625rem;
+        }
+
+        /* Carrinho */
+        .cart-container {
+            background-color: white;
+            border-radius: 0.9375rem;
+            padding: 1.25rem;
+            box-shadow: 0 0.3125rem 0.9375rem rgba(0, 0, 0, 0.05);
+            width: 100%;
+        }
+
+        .cart-title {
+            font-size: clamp(1.25rem, 5vw, 1.5rem);
+            margin-bottom: 1.25rem;
+            color: var(--accent);
+            text-align: center;
+            padding-bottom: 0.625rem;
+            border-bottom: 0.125rem dashed var(--secondary);
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 1.875rem;
+            color: #999;
+            font-style: italic;
+        }
+
+        .cart-item {
+            display: flex;
+            flex-direction: column;
+            border-bottom: 0.0625rem solid #f0f0f0;
+            padding: 0.9375rem 0;
+            width: 100%;
+        }
+
+        .cart-item-image {
+            width: 100%;
+            height: 7.5rem;
+            border-radius: 0.625rem;
+            background-position: center;
+            background-size: cover;
+            margin-bottom: 0.625rem;
+        }
+
+        .cart-item-details {
+            flex: 1;
+            width: 100%;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 0.3125rem;
+            font-size: clamp(0.875rem, 3.5vw, 1rem);
+        }
+
+        .cart-item-price {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: clamp(0.875rem, 3.5vw, 1rem);
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            margin-top: 0.625rem;
+        }
+
+        .quantity-btn {
+            width: 1.875rem;
+            height: 1.875rem;
+            border-radius: 50%;
+            border: 0.0625rem solid #eee;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .quantity-btn:active {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .quantity-value {
+            margin: 0 0.625rem;
+            min-width: 1.875rem;
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        .cart-item-remove {
+            color: #ff4d4d;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.25rem;
+            padding: 0.3125rem;
+            transition: transform 0.3s;
+            align-self: flex-end;
+        }
+
+        .cart-item-remove:active {
+            transform: scale(1.15);
+        }
+
+        .cart-summary {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 0.125rem dashed var(--secondary);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: clamp(1rem, 4vw, 1.125rem);
+            font-weight: bold;
+            margin-bottom: 1.25rem;
+        }
+
+        .checkout-btn {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            border: none;
+            border-radius: 1.5625rem;
+            padding: 0.75rem 1.25rem;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            transition: transform 0.3s;
+        }
+
+        .checkout-btn:active {
+            transform: scale(1.02);
+        }
+
+        .checkout-btn i {
+            margin-right: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        /* Sobre */
+        .about-container {
+            background-color: white;
+            border-radius: 0.9375rem;
+            padding: 1.875rem;
+            box-shadow: 0 0.3125rem 0.9375rem rgba(0, 0, 0, 0.05);
+            margin-top: 1.25rem;
+            width: 100%;
+        }
+
+        .about-title {
+            color: var(--accent);
+            margin-bottom: 0.9375rem;
+            text-align: center;
+            font-size: clamp(1.25rem, 5vw, 1.5rem);
+        }
+
+        .about-text {
+            line-height: 1.8;
+            margin-bottom: 1.25rem;
+            color: #555;
+            font-size: clamp(0.875rem, 3.5vw, 1rem);
+        }
+
+        .about-image {
+            width: 100%;
+            height: clamp(12.5rem, 40vw, 15.625rem);
+            background-image: url('https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZnJhZ3JhbmNlfGVufDB8fDB8fHww&auto=format&fit=crop&w=900&q=60');
+            background-position: center;
+            background-size: cover;
+            border-radius: 0.625rem;
+            margin: 1.25rem 0;
+        }
+
+        .contact-info {
+            background-color: #f9f9f9;
+            padding: 1.25rem;
+            border-radius: 0.625rem;
+            margin-top: 1.25rem;
+            width: 100%;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 0.9375rem;
+            color: var(--accent);
+            font-size: clamp(1rem, 4vw, 1.125rem);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin: 0.625rem 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-item i {
+            color: var(--accent);
+            margin-right: 0.625rem;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item span {
+            font-size: clamp(0.875rem, 3.5vw, 1rem);
+            word-break: break-word;
+        }
+
+        /* Loading state */
+        .loading {
+            text-align: center;
+            padding: 2.5rem 1.25rem;
+            color: var(--primary);
+        }
+
+        .loading i {
+            font-size: clamp(2.5rem, 10vw, 3rem);
+            margin-bottom: 0.9375rem;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Utilitários */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 1.5625rem;
+            padding: 0.625rem 1.25rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:active {
+            background-color: var(--accent);
+        }
+
+        /* Toast de notificação */
+        .toast {
+            position: fixed;
+            bottom: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(6.25rem);
+            background-color: var(--success);
+            color: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.3125rem;
+            box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        #category-title {
+            margin: 1.25rem 0 0.625rem;
+            color: var(--accent);
+            font-size: clamp(1.125rem, 4.5vw, 1.25rem);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2.5rem 1.25rem;
+            color: #999;
+            font-style: italic;
+        }
+
+        .no-results i {
+            font-size: clamp(2.5rem, 10vw, 3rem);
+            margin-bottom: 0.9375rem;
+            opacity: 0.3;
+        }
+
+        /* Prevenir zoom em duplo toque */
+        * {
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de navegação -->
+    <nav class="navbar">
+        <div class="logo">Glory<span>Fragrance</span></div>
+        <div class="nav-icons">
+            <div class="nav-icon" onclick="changePage('home')">
+                <i class="fas fa-home"></i>
+            </div>
+            <div class="nav-icon" onclick="changePage('cart')">
+                <i class="fas fa-shopping-cart"></i>
+                <div class="cart-count" id="cart-count">0</div>
+            </div>
+            <div class="nav-icon" onclick="changePage('about')">
+                <i class="fas fa-info-circle"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Barra de pesquisa -->
+    <div class="search-container" id="search-container">
+        <div class="search-box">
+            <input
+                type="text"
+                class="search-input"
+                id="search-input"
+                placeholder="nome do produto ou categoria"
+                autocomplete="off"
+            >
+            <i class="fas fa-search search-icon"></i>
+        </div>
+    </div>
+
+    <!-- Menu de categorias -->
+    <div class="category-menu" id="category-menu">
+        <div class="category-item active" data-category="all">Todos</div>
+        <div class="category-item" data-category="perfumes">Perfumes</div>
+        <div class="category-item" data-category="skincare">Cuidados com a Pele</div>
+        <div class="category-item" data-category="makeup">Maquiagem</div>
+        <div class="category-item" data-category="haircare">Cuidados Capilares</div>
+    </div>
+
+    <!-- Página Inicial -->
+    <div class="page active" id="home-page">
+        <div class="banner">
+            <div class="banner-content">
+                <h2>Descubra Sua Verdadeira Essência</h2>
+                <p>Cada fragrância conta uma história. Qual será a sua?</p>
+            </div>
+        </div>
+
+        <div class="quote-container">
+            <div class="quote-icon">
+                <i class="fas fa-quote-left"></i>
+            </div>
+            <p class="quote-text">"A beleza começa no momento em que você decide ser você mesma."</p>
+            <p class="quote-author">— Coco Chanel</p>
+        </div>
+
+        <h2 id="category-title">Todos os Produtos</h2>
+        <div class="products-grid" id="products-grid">
+            <!-- Produtos serão inseridos aqui via JavaScript -->
+        </div>
+    </div>
+
+    <!-- Página de Detalhes do Produto -->
+    <div class="page" id="product-detail-page">
+        <!-- Conteúdo será inserido via JavaScript -->
+    </div>
+
+    <!-- Página do Carrinho -->
+    <div class="page" id="cart-page">
+        <div class="banner">
+            <div class="banner-content">
+                <h2>Seu Carrinho de Compras</h2>
+                <p>Finalize seu pedido e transforme seu dia</p>
+            </div>
+        </div>
+
+        <div class="cart-container">
+            <h2 class="cart-title">Meu Carrinho</h2>
+            <div id="cart-items">
+                <!-- Itens do carrinho serão inseridos aqui via JavaScript -->
+                <div class="cart-empty" id="cart-empty">
+                    <i class="fas fa-shopping-basket" style="font-size: 2.5rem; color: #ddd; margin-bottom: 1.25rem;"></i>
+                    <p>Seu carrinho está vazio</p>
+                    <button class="btn" style="margin-top: 1.25rem;" onclick="changePage('home')">Continuar Comprando</button>
+                </div>
+            </div>
+
+            <div class="cart-summary" id="cart-summary" style="display: none;">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total">MT 0.00</span>
+                </div>
+                <button class="checkout-btn" id="checkout-btn">
+                    <i class="fab fa-whatsapp"></i>
+                    Finalizar Compra via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Sobre -->
+    <div class="page" id="about-page">
+        <div class="banner">
+            <div class="banner-content">
+                <h2>Sobre GloryFragrance</h2>
+                <p>A essência da beleza em cada produto</p>
+            </div>
+        </div>
+
+        <div class="about-container">
+            <h2 class="about-title">Nossa História</h2>
+            <p class="about-text">
+                GloryFragrance nasceu da paixão por proporcionar produtos de beleza que não apenas realçam a aparência,
+                mas também elevam o espírito. Somos distribuidores oficiais dos produtos INUKA, uma marca reconhecida
+                mundialmente pela excelência e qualidade.
+            </p>
+            <div class="about-image"></div>
+            <p class="about-text">
+                Nossa missão é ajudar cada mulher a descobrir sua beleza única, oferecendo produtos
+                que combinam ciência e natureza. Acreditamos que cada pessoa merece sentir-se bem consigo mesma,
+                e estamos comprometidos em fornecer produtos que realcem a beleza natural de cada um.
+            </p>
+            <p class="about-text">
+                "A fragrância é a voz silenciosa da alma. Ela fala diretamente ao coração, despertando memórias
+                e emoções que palavras não conseguem expressar."
+            </p>
+
+            <div class="contact-info">
+                <h3>Entre em Contato</h3>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>+258 866714378</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>gloryfragrance@email.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Maputo, Moçambique</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de notificação -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // ===========================
+        // CONFIGURAÇÃO SUPABASE
+        // ===========================
+        // IMPORTANTE: Substitua com suas credenciais do Supabase
+        const SUPABASE_URL = 'https://dofczeonhjpprixeyffa.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRvZmN6ZW9uaGpwcHJpeGV5ZmZhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ4NzUxODksImV4cCI6MjA4MDQ1MTE4OX0.BE5WoL9IwtoslZHRuZb-rQoMzbV13J-ZTTfXnEGhAuU';
+
+        // Inicializar cliente Supabase
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // ===========================
+        // VARIÁVEIS E ELEMENTOS DO DOM
+        // ===========================
+        let currentPage = 'home';
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let cart = [];
+        let products = []; // Produtos serão carregados do Supabase
+
+        const cartCountEl = document.getElementById('cart-count');
+        const productsGridEl = document.getElementById('products-grid');
+        const cartItemsEl = document.getElementById('cart-items');
+        const cartEmptyEl = document.getElementById('cart-empty');
+        const cartSummaryEl = document.getElementById('cart-summary');
+        const cartTotalEl = document.getElementById('cart-total');
+        const categoryMenuEl = document.getElementById('category-menu');
+        const categoryTitleEl = document.getElementById('category-title');
+        const checkoutBtnEl = document.getElementById('checkout-btn');
+        const toastEl = document.getElementById('toast');
+        const searchInputEl = document.getElementById('search-input');
+        const searchContainerEl = document.getElementById('search-container');
+
+        // ===========================
+        // FUNÇÕES DE SUPABASE
+        // ===========================
+
+        // Carregar produtos do Supabase
+        async function loadProductsFromSupabase() {
+            try {
+                // Mostrar estado de loading
+                productsGridEl.innerHTML = `
+                    <div class="loading" style="grid-column: 1 / -1;">
+                        <i class="fas fa-spinner"></i>
+                        <p>Carregando produtos...</p>
+                    </div>
+                `;
+
+                const { data, error } = await supabase
+                    .from('products')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) {
+                    throw error;
+                }
+
+                products = data || [];
+                renderProducts();
+            } catch (error) {
+                console.error('Erro ao carregar produtos:', error);
+                productsGridEl.innerHTML = `
+                    <div class="no-results" style="grid-column: 1 / -1;">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <p>Erro ao carregar produtos. Por favor, tente novamente.</p>
+                        <button class="btn" style="margin-top: 1.25rem;" onclick="loadProductsFromSupabase()">Tentar Novamente</button>
+                    </div>
+                `;
+                showToast('Erro ao carregar produtos do servidor');
+            }
+        }
+
+        // ===========================
+        // FUNÇÕES DA APLICAÇÃO
+        // ===========================
+
+        // Inicialização
+        function init() {
+            loadProductsFromSupabase();
+            renderCategories();
+            updateCartCount();
+
+            // Evento para o botão de checkout
+            checkoutBtnEl.addEventListener('click', checkout);
+
+            // Evento para a pesquisa
+            searchInputEl.addEventListener('input', handleSearch);
+        }
+
+        // Manipular pesquisa
+        function handleSearch(e) {
+            searchQuery = e.target.value.toLowerCase().trim();
+
+            // Se houver pesquisa, resetar categoria para "all"
+            if (searchQuery) {
+                currentCategory = 'all';
+                const categoryItems = categoryMenuEl.querySelectorAll('.category-item');
+                categoryItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.dataset.category === 'all') {
+                        item.classList.add('active');
+                    }
+                });
+            }
+
+            renderProducts();
+        }
+
+        // Mudar entre páginas
+        function changePage(page) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById(`${page}-page`).classList.add('active');
+
+            // Mostrar/esconder o menu de categorias e barra de pesquisa
+            categoryMenuEl.style.display = page === 'home' ? 'flex' : 'none';
+            searchContainerEl.style.display = page === 'home' ? 'block' : 'none';
+
+            currentPage = page;
+
+            if (page === 'cart') {
+                renderCart();
+            }
+        }
+
+        // Mostrar detalhes do produto
+        function showProductDetail(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const detailPageEl = document.getElementById('product-detail-page');
+
+            detailPageEl.innerHTML = `
+                <div class="product-detail-container">
+                    <div class="product-detail-image" style="background-image: url('${product.image}')">
+                        <button class="back-button" onclick="changePage('home')">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                    </div>
+                    <div class="product-detail-content">
+                        ${product.tag ? `<span class="product-detail-tag">${product.tag}</span>` : ''}
+                        <h1 class="product-detail-name">${product.name}</h1>
+                        <span class="product-detail-category">
+                            <i class="fas fa-tag"></i> ${getCategoryTitle(product.category)}
+                        </span>
+                        <p class="product-detail-description">${product.description}</p>
+                        <div class="product-detail-price">MT ${product.price.toFixed(2)}</div>
+                        <div class="product-detail-actions">
+                            <button class="add-to-cart-detail" onclick="addToCartFromDetail(${product.id})">
+                                <i class="fas fa-shopping-cart"></i> Adicionar ao Carrinho
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            changePage('product-detail');
+        }
+
+        // Adicionar ao carrinho a partir da página de detalhes
+        function addToCartFromDetail(productId) {
+            addToCart(productId);
+        }
+
+        // Filtrar produtos por categoria
+        function filterProducts(category) {
+            currentCategory = category;
+            searchQuery = '';
+            searchInputEl.value = '';
+
+            const categoryItems = categoryMenuEl.querySelectorAll('.category-item');
+            categoryItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.category === category) {
+                    item.classList.add('active');
+                }
+            });
+
+            categoryTitleEl.textContent = getCategoryTitle(category);
+
+            renderProducts();
+        }
+
+        // Obter título da categoria
+        function getCategoryTitle(category) {
+            const titles = {
+                'all': 'Todos os Produtos',
+                'perfumes': 'Perfumes',
+                'skincare': 'Cuidados com a Pele',
+                'makeup': 'Maquiagem',
+                'haircare': 'Cuidados Capilares'
+            };
+            return titles[category] || 'Produtos';
+        }
+
+        // Renderizar produtos
+        function renderProducts() {
+            productsGridEl.innerHTML = '';
+
+            let filteredProducts = products;
+
+            // Filtrar por categoria
+            if (currentCategory !== 'all') {
+                filteredProducts = filteredProducts.filter(product => product.category === currentCategory);
+            }
+
+            // Filtrar por pesquisa
+            if (searchQuery) {
+                filteredProducts = filteredProducts.filter(product => {
+                    const categoryName = getCategoryTitle(product.category).toLowerCase();
+                    return product.name.toLowerCase().includes(searchQuery) ||
+                           product.description.toLowerCase().includes(searchQuery) ||
+                           categoryName.includes(searchQuery) ||
+                           product.category.toLowerCase().includes(searchQuery);
+                });
+
+                categoryTitleEl.textContent = `Resultados para "${searchQuery}"`;
+            } else {
+                categoryTitleEl.textContent = getCategoryTitle(currentCategory);
+            }
+
+            if (filteredProducts.length === 0) {
+                productsGridEl.innerHTML = `
+                    <div class="no-results" style="grid-column: 1 / -1;">
+                        <i class="fas fa-search"></i>
+                        <p>Nenhum produto encontrado</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.onclick = () => showProductDetail(product.id);
+                productCard.innerHTML = `
+                    <div class="product-image" style="background-image: url('${product.image}')"></div>
+                    ${product.tag ? `<div class="product-tag">${product.tag}</div>` : ''}
+                    <div class="product-info">
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">MT ${product.price.toFixed(2)}</div>
+                        <button class="add-to-cart" onclick="event.stopPropagation(); addToCart(${product.id})">
+                            <i class="fas fa-shopping-cart"></i> Adicionar ao Carrinho
+                        </button>
+                    </div>
+                `;
+                productsGridEl.appendChild(productCard);
+            });
+        }
+
+        // Renderizar categorias
+        function renderCategories() {
+            const categoryItems = categoryMenuEl.querySelectorAll('.category-item');
+            categoryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    filterProducts(item.dataset.category);
+                });
+            });
+        }
+
+        // Adicionar produto ao carrinho
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.product.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    product,
+                    quantity: 1
+                });
+            }
+
+            updateCartCount();
+            showToast(`${product.name} adicionado ao carrinho!`);
+
+            if (currentPage === 'cart') {
+                renderCart();
+            }
+        }
+
+        // Remover produto do carrinho
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.product.id !== productId);
+            updateCartCount();
+            renderCart();
+        }
+
+        // Atualizar quantidade do item no carrinho
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.product.id === productId);
+
+            if (!item) return;
+
+            item.quantity += change;
+
+            if (item.quantity <= 0) {
+                removeFromCart(productId);
+            } else {
+                renderCart();
+            }
+
+            updateCartCount();
+        }
+
+        // Renderizar o carrinho
+        function renderCart() {
+            if (cart.length === 0) {
+                cartEmptyEl.style.display = 'block';
+                cartSummaryEl.style.display = 'none';
+                cartItemsEl.innerHTML = '';
+                cartItemsEl.appendChild(cartEmptyEl);
+                return;
+            }
+
+            cartEmptyEl.style.display = 'none';
+            cartSummaryEl.style.display = 'block';
+
+            cartItemsEl.innerHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.product.price * item.quantity;
+                total += itemTotal;
+
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-image" style="background-image: url('${item.product.image}')"></div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.product.name}</div>
+                        <div class="cart-item-price">MT ${item.product.price.toFixed(2)}</div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn" onclick="updateQuantity(${item.product.id}, -1)">-</button>
+                            <div class="quantity-value">${item.quantity}</div>
+                            <button class="quantity-btn" onclick="updateQuantity(${item.product.id}, 1)">+</button>
+                        </div>
+                    </div>
+                    <button class="cart-item-remove" onclick="removeFromCart(${item.product.id})">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                `;
+
+                cartItemsEl.appendChild(cartItem);
+            });
+
+            cartTotalEl.textContent = `MT ${total.toFixed(2)}`;
+        }
+
+        // Atualizar contador do carrinho
+        function updateCartCount() {
+            const count = cart.reduce((acc, item) => acc + item.quantity, 0);
+            cartCountEl.textContent = count;
+        }
+
+        // Finalizar compra via WhatsApp
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Seu carrinho está vazio!');
+                return;
+            }
+
+            let message = "Olá! Gostaria de finalizar minha compra na GloryFragrance:\n\n";
+
+            cart.forEach(item => {
+                message += `- ${item.quantity}x ${item.product.name} (MT ${item.product.price.toFixed(2)} cada)\n`;
+            });
+
+            const total = cart.reduce((acc, item) => acc + (item.product.price * item.quantity), 0);
+            message += `\nTotal: MT ${total.toFixed(2)}`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/258866714378?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Mostrar toast de notificação
+        function showToast(message, duration = 3000) {
+            toastEl.textContent = message;
+            toastEl.classList.add('show');
+
+            setTimeout(() => {
+                toastEl.classList.remove('show');
+            }, duration);
+        }
+
+        // Inicializar a aplicação
+        window.onload = init;
+    </script>
+</body>
+</html>
+
